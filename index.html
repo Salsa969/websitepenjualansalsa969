@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sandang Harian – Toko baju online</title>
+  <meta name="description" content="Kaos, kemeja, dan celana harian dari bahan adem. Pilih ukuran, masuk, lalu checkout.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#">Sandang Harian</a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#katalog">Katalog</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+    <div class="aksi">
+      <button class="btn btn-ghost" id="btn-akun" type="button">Masuk</button>
+      <button class="btn btn-solid" id="btn-keranjang" type="button" aria-haspopup="dialog">
+        Keranjang <span class="badge" id="jumlah-keranjang">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="hero-label">Koleksi harian · 2026</p>
+        <h1>Baju harian yang adem dipakai seharian.</h1>
+        <p>Kaos, kemeja, dan celana dari bahan yang nyaman untuk cuaca panas. Pilih ukuran, masuk ke akunmu, lalu checkout.</p>
+        <a class="btn btn-accent" href="#katalog">Lihat katalog <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="hero-visual">
+        <img src="assets/hero.jpg" alt="Koleksi busana harian Sandang Harian">
+        <figcaption>
+          <span>01</span>
+          <strong>Gaya santai<br>untuk setiap hari</strong>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="katalog" id="katalog">
+      <div class="katalog-head">
+        <h2>Katalog</h2>
+        <div class="filter" id="filter" role="group" aria-label="Filter kategori"></div>
+      </div>
+      <p class="info-demo" id="info-demo" hidden></p>
+      <div class="grid" id="daftar-produk" aria-live="polite">
+        <p class="kosong">Memuat produk…</p>
+      </div>
+    </section>
+
+    <section class="tentang" id="tentang">
+      <h2>Tentang toko</h2>
+      <p>Sandang Harian menjual pakaian basic yang mudah dipadukan. Pesananmu tercatat di akun, jadi kamu bisa belanja lagi tanpa mengisi ulang data.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="tahun"></span> Sandang Harian</p>
+  </footer>
+
+  <!-- Keranjang -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Keranjang belanja" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Keranjang</h2>
+      <button class="btn-icon" id="tutup-keranjang" type="button" aria-label="Tutup keranjang">✕</button>
+    </div>
+    <div class="drawer-body" id="isi-keranjang"></div>
+    <div class="drawer-foot">
+      <div class="total"><span>Total</span><strong id="total-keranjang">Rp0</strong></div>
+      <button class="btn btn-solid btn-lebar" id="btn-checkout" type="button">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Masuk / Daftar -->
+  <dialog id="dlg-auth" aria-labelledby="judul-auth">
+    <form id="form-auth" method="dialog" novalidate>
+      <div class="dlg-head">
+        <h2 id="judul-auth">Masuk</h2>
+        <button class="btn-icon" type="button" data-tutup aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab aktif" data-mode="masuk" aria-selected="true">Masuk</button>
+        <button type="button" role="tab" class="tab" data-mode="daftar" aria-selected="false">Daftar</button>
+      </div>
+
+      <label class="field" id="field-nama" hidden>
+        <span>Nama lengkap</span>
+        <input type="text" id="auth-nama" autocomplete="name">
+      </label>
+      <label class="field">
+        <span>Email</span>
+        <input type="email" id="auth-email" autocomplete="email" required>
+      </label>
+      <label class="field">
+        <span>Kata sandi</span>
+        <input type="password" id="auth-sandi" autocomplete="current-password" minlength="6" required>
+      </label>
+
+      <p class="error" id="auth-error" role="alert" hidden></p>
+      <button class="btn btn-solid btn-lebar" id="auth-submit" type="submit">Masuk</button>
+    </form>
+  </dialog>
+
+  <!-- Checkout -->
+  <dialog id="dlg-checkout" aria-labelledby="judul-checkout">
+    <form id="form-checkout" method="dialog" novalidate>
+      <div class="dlg-head">
+        <h2 id="judul-checkout">Checkout</h2>
+        <button class="btn-icon" type="button" data-tutup aria-label="Tutup">✕</button>
+      </div>
+
+      <ul class="ringkasan" id="ringkasan-pesanan"></ul>
+      <div class="total"><span>Total</span><strong id="total-checkout">Rp0</strong></div>
+
+      <label class="field">
+        <span>Nama penerima</span>
+        <input type="text" id="co-nama" autocomplete="name" required>
+      </label>
+      <label class="field">
+        <span>Nomor telepon</span>
+        <input type="tel" id="co-telepon" autocomplete="tel" inputmode="tel" required>
+      </label>
+      <label class="field">
+        <span>Alamat lengkap</span>
+        <textarea id="co-alamat" rows="3" autocomplete="street-address" required></textarea>
+      </label>
+
+      <p class="error" id="co-error" role="alert" hidden></p>
+      <button class="btn btn-solid btn-lebar" id="co-submit" type="submit">Buat pesanan</button>
+    </form>
+
+    <div class="sukses" id="co-sukses" hidden>
+      <h2>Pesanan diterima</h2>
+      <p id="co-sukses-teks"></p>
+      <button class="btn btn-solid btn-lebar" type="button" data-tutup>Kembali belanja</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
